@@ -169,6 +169,12 @@ function altanaClient(): Client {
   cachedClient ??= createClient({
     chains: [ALTANA_NETWORK],
     defaultChainId: ALTANA_NETWORK.chainId,
+    // SDK 1.2.0 registers every new wallet as an ERC-8004 agent after its first
+    // action, in a transaction of its own paid from the wallet, and does it by
+    // default. A Dolphin Wallet is a person's wallet, not an agent: that would be
+    // an unasked-for charge, and it would list empty "agents" in the very registry
+    // Dolphin's catalog reads. Off, so the upgrade from 0.8.0 changes nothing.
+    agentIdentity: false,
   });
   return cachedClient;
 }

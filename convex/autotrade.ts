@@ -535,7 +535,9 @@ export const executeTrade = internalAction({
 
     let result;
     try {
-      const client = createClient({ chains: [BNB], defaultChainId: BNB.chainId });
+      // agentIdentity off: SDK 1.2.0 would otherwise register the wallet as an ERC-8004 agent after its
+      // first action, a paid transaction nobody asked for (see web/src/wallet/altana-provider.tsx).
+      const client = createClient({ chains: [BNB], defaultChainId: BNB.chainId, agentIdentity: false });
       result = await client.execute({
         session,
         chainId: BNB.chainId,

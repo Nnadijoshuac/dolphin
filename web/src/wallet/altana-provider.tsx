@@ -175,6 +175,9 @@ function altanaClient(): Client {
     // an unasked-for charge, and it would list empty "agents" in the very registry
     // Dolphin's catalog reads. Off, so the upgrade from 0.8.0 changes nothing.
     agentIdentity: false,
+    // ERC-8021 attribution: every execute() carries "altana,dolphin", so Altana can count
+    // what comes from Dolphin. A tag on our own transactions, no extra one (Gabby, 8 Dec).
+    appCode: "dolphin",
   });
   return cachedClient;
 }
